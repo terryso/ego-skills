@@ -1,7 +1,8 @@
 // Page snapshot for chatgpt.com.
 // page.evaluate serializes chatgptAct alone, so helpers stay inside the function.
 //
-// Login and composer signals are inferred, not captured in Ego on 2026-11-29.
+// Most login names are inferred, not captured in Ego on 2026-11-29.
+// The Chinese profile button name "打开个人资料菜单" was captured in Ego space 310.
 // The Help Center says a signed-out visitor can still be asked to log in when a
 // prompt is sent, so a composer by itself is not proof of a session.
 // data-message-author-role is a long-standing public attribute and was not recaptured.
@@ -66,7 +67,7 @@ export function chatgptAct(payload) {
   }
 
   const loginNames = new Set(["log in", "sign up", "sign up for free", "登录", "注册"]);
-  const accountNames = ["open profile menu", "profile menu", "account menu", "my account", "个人资料", "我的账户"];
+  const accountNames = ["open profile menu", "profile menu", "account menu", "my account", "打开个人资料菜单", "个人资料", "我的账户"];
 
   function unique(list) {
     return list.filter((el, index) => el && list.indexOf(el) === index);

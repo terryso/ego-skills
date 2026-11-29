@@ -12,7 +12,13 @@ This skill treats the page as logged in only when all of these are true:
 - An account control is visible.
 - A login or sign-up control is not also the thing on screen.
 
-Account-control names are **inferred, not captured** in Ego on 2026-11-29:
+Account-control names:
+
+Captured on the Chinese free-plan profile button in Ego space 310 on 2026-11-29. The accessible name was **打开个人资料菜单**. The visible text was **Nick免费版**.
+
+- 打开个人资料菜单
+
+These names are still inferred, not captured:
 
 - Open profile menu
 - Profile menu
@@ -20,6 +26,8 @@ Account-control names are **inferred, not captured** in Ego on 2026-11-29:
 - My account
 - 个人资料
 - 我的账户
+
+The matcher lowercases the accessible name (`aria-label`, then `title`, then text). A name matches a list entry exactly, or as that entry plus a space and more text. **个人资料** does not match **打开个人资料菜单**, because that name starts with **打开**.
 
 Login controls that force exit `2`: Log in, Sign up, Sign up for free, 登录, 注册.
 

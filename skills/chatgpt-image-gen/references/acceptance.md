@@ -18,7 +18,7 @@ node skills/chatgpt-image-gen/scripts/generate.mjs \
 
 Expect:
 
-1. `check-login` exits `0` only when the account control is visible. Exit `2` means stop and sign in by hand.
+1. `check-login` exits `0` only when the account control is visible. On the captured Chinese free-plan page that control is the profile button named **打开个人资料菜单**. Exit `2` means stop and sign in by hand. A greeting or a composer alone is not a pass.
 2. `enrich` prints an English prompt of 60–120 words and does not open a browser.
 3. `generate` without `--yes` exits `3` and does not send.
 4. `generate --yes` exits `0` only if `/tmp/chatgpt-image-gen.png` exists and opens as a PNG. The JSON `verified` field is true and `path` is that file.

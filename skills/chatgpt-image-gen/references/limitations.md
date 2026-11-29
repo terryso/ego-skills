@@ -1,6 +1,6 @@
 # Limitations (chatgpt-image-gen)
 
-Read on 2026-11-29 from public OpenAI pages. This skill was **not** exercised against a live chatgpt.com session. Selectors below that are not quoted from those pages are marked inferred. Do not treat a unit test as a live pass.
+Read on 2026-11-29 from public OpenAI pages. Image generation was not exercised against a live chatgpt.com session. The same day, a signed-in Chinese free-plan page in Ego space 310 was captured. `check-login` missed the profile button named **打开个人资料菜单**. Selectors below that are not quoted from those pages or from that capture are marked inferred. Do not treat a unit test as a live pass.
 
 ## Sources
 
@@ -22,7 +22,7 @@ Read on 2026-11-29 from public OpenAI pages. This skill was **not** exercised ag
 - If you are signed out when you send, ChatGPT may ask you to log in. Exit `2` happens before send when login is missing or unproven.
 - The Help Center says the image toolbar has **Save** to download the file to the device. The browser download directory is not an observable result here, so this skill does not click Save. It fetches the new image URL from the page and writes `--out`.
 - Allowed fetch hosts are `blob:`, a `data:image/(png|jpeg|webp|gif)` URL, and https hosts under `oaiusercontent.com`, `openai.com`, or `chatgpt.com`. Any other host fails closed with `image-host-unproven`. That list is a guard, not a claim that ChatGPT will never use another host.
-- The composer is accepted only when exactly one visible text box is present. Account-control names are inferred (see `login.md`). `data-message-author-role="assistant"` is a long-standing public attribute and was not recaptured. If it is missing, a refusal may surface only as `generation-timeout`.
+- The composer is accepted only when exactly one visible text box is present. The Chinese profile control **打开个人资料菜单** was captured in Ego on 2026-11-29. The other account-control names are still inferred (see `login.md`). `data-message-author-role="assistant"` is a long-standing public attribute and was not recaptured. If it is missing, a refusal may surface only as `generation-timeout`.
 - Enter to send is inferred from a normal chat composer. It was not captured on 2026-11-29.
 - In-image text is still a weak point for the enrichment rules: the prompt forbids long sentences except short UI labels. That is inherited from `codex-imagegen`, not a new guarantee about Images 2.6.
 - GIFs are mentioned in secondary write-ups as rolling out. This skill will save a GIF if the bytes are a GIF and `--out` ends in `.gif`. It does not promise that every account can create one.
