@@ -6,7 +6,7 @@ Teach Codex, Claude, Cursor, and OpenClaw to automate a **real Chromium** that a
 
 [Chinese](README_CN.md)
 
-> **Status:** [`pinterest-download`](./skills/pinterest-download/), [`instagram-saved-download`](./skills/instagram-saved-download/), [`wechat-channels-video`](./skills/wechat-channels-video/), [`wechat-article-ego`](./skills/wechat-article-ego/), [`kuaishou-video`](./skills/kuaishou-video/), [`bilibili-video`](./skills/bilibili-video/), [`youtube-video`](./skills/youtube-video/), [`douyin-video`](./skills/douyin-video/), [`teambition-ego`](./skills/teambition-ego/), [`x-post`](./skills/x-post/), [`xiaohongshu-ego`](./skills/xiaohongshu-ego/), and [`zhihu-article`](./skills/zhihu-article/). Requires [ego lite](https://lite.ego.app/) and `ego-browser` on `PATH`. Plan: [PLAN.md](./PLAN.md). Star-only OSS, [MIT](./LICENSE). Not published to npm.
+> **Status:** [`pinterest-download`](./skills/pinterest-download/), [`instagram-saved-download`](./skills/instagram-saved-download/), [`wechat-channels-video`](./skills/wechat-channels-video/), [`wechat-article-ego`](./skills/wechat-article-ego/), [`kuaishou-video`](./skills/kuaishou-video/), [`bilibili-video`](./skills/bilibili-video/), [`youtube-video`](./skills/youtube-video/), [`douyin-video`](./skills/douyin-video/), [`teambition-ego`](./skills/teambition-ego/), [`x-post`](./skills/x-post/), [`xiaohongshu-ego`](./skills/xiaohongshu-ego/), [`zhihu-article`](./skills/zhihu-article/), and [`chatgpt-image-gen`](./skills/chatgpt-image-gen/). Requires [ego lite](https://lite.ego.app/) and `ego-browser` on `PATH`. Plan: [PLAN.md](./PLAN.md). Star-only OSS, [MIT](./LICENSE). Not published to npm.
 
 ## Installation
 
@@ -70,6 +70,7 @@ Those directories are the global paths from the public skills CLI. `EGO_SKILLS_H
 | [`x-post`](./skills/x-post/) | Post on X from the logged-in Ego session with `page.fetch` CreateTweet. Login-check first. Nothing is sent without `--yes`. Optional `--image` (up to 4 png/jpeg/webp, each ≤ 5 MiB) uploads only with `--yes`. Success is `https://x.com/<screen_name>/status/<id>`. A lost or malformed response is `unknown`: verify the timeline before retrying. The script does not resend. |
 | [`xiaohongshu-ego`](./skills/xiaohongshu-ego/) | Publish one Xiaohongshu video note on the creator site. Login-check first. Nothing uploads without `--yes`. Notes must not contain links: remove them from the copy or pass `--strip-links`. Pass `--cover` (for example `cover-3x4.png`) through 选择图片上传 so it becomes the main cover. PK slots alone leave the thumbnail as the first frame for about 72 hours. Without `--cover` the platform keeps the first frame. Success is `https://www.xiaohongshu.com/explore/<noteId>`. |
 | [`zhihu-article`](./skills/zhihu-article/) | Prepare one Zhihu article draft in the visible column editor. Login-check first. `preview` and `save-draft` without `--save-draft` are offline. `--save-draft` saves one draft and does not publish. `--publish` and `--yes` are refused. Public publishing is not implemented. Success is a reopened draft id, the 已保存 badge, and matching title, body, and image count. |
+| [`chatgpt-image-gen`](./skills/chatgpt-image-gen/) | Enrich a prompt with the six domain axes, then create one image on the free ChatGPT website inside Ego. Login-check first. `enrich` and `generate` without `--yes` stay offline. `--yes` sends one prompt and saves the file to `--out`. Diagrams are SVG, not images. No Codex CLI and no API key. |
 
 ```bash
 node skills/pinterest-download/scripts/download.mjs \
@@ -141,7 +142,16 @@ node skills/zhihu-article/scripts/save-draft.mjs \
   --save-draft
 ```
 
-If the site is not signed in, the command exits `2` and prints how to log in once. It does not type a password. Tell the user that signing in inside Ego Lite is what makes the result work (Pinterest results improve; Instagram Saved is not visible anonymously; WeChat Channels sessions expire quickly; Kuaishou creator publish stops on the QR wall until someone scans it; YouTube uploads work best when that channel is already signed in inside Ego; Douyin creator publish works better when that account is already signed in inside Ego; Teambition test plans are readable and single cases can be updated after signing in to teambition.com inside Ego; X posts send only after x.com is signed in inside Ego and the draft is confirmed with `--yes`; Xiaohongshu posts one video note only after creator.xiaohongshu.com is signed in and the plan is confirmed with `--yes`, and a passed `--cover` must change the main cover through 选择图片上传 before 发布; WeChat Official Account articles save one draft only after mp.weixin.qq.com is signed in and the plan is confirmed with `--yes`, and a visible account switcher with more than one name stops before that save; Zhihu article drafts stay offline until `--save-draft`, which does not publish, and only after www.zhihu.com is signed in inside Ego). See each skill's `references/login.md`.
+```bash
+node skills/chatgpt-image-gen/scripts/check-login.mjs
+node skills/chatgpt-image-gen/scripts/enrich.mjs \
+  --idea "a ceramic cup" --domain product-shot
+node skills/chatgpt-image-gen/scripts/generate.mjs \
+  --idea "a ceramic cup" --domain product-shot \
+  --out /absolute/path/to/image.png --yes
+```
+
+If the site is not signed in, the command exits `2` and prints how to log in once. It does not type a password. Tell the user that signing in inside Ego Lite is what makes the result work (Pinterest results improve; Instagram Saved is not visible anonymously; WeChat Channels sessions expire quickly; Kuaishou creator publish stops on the QR wall until someone scans it; YouTube uploads work best when that channel is already signed in inside Ego; Douyin creator publish works better when that account is already signed in inside Ego; Teambition test plans are readable and single cases can be updated after signing in to teambition.com inside Ego; X posts send only after x.com is signed in inside Ego and the draft is confirmed with `--yes`; Xiaohongshu posts one video note only after creator.xiaohongshu.com is signed in and the plan is confirmed with `--yes`, and a passed `--cover` must change the main cover through 选择图片上传 before 发布; WeChat Official Account articles save one draft only after mp.weixin.qq.com is signed in and the plan is confirmed with `--yes`, and a visible account switcher with more than one name stops before that save; Zhihu article drafts stay offline until `--save-draft`, which does not publish, and only after www.zhihu.com is signed in inside Ego; ChatGPT images are created on chatgpt.com inside Ego after login-check, and only after `--yes`, with no Codex CLI or API key). See each skill's `references/login.md`.
 
 ## Why ego
 
