@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { chatgptAct } from "../lib/dom.mjs";
+import { classifyLogin } from "../lib/pure.mjs";
 import { createDocument, h } from "./dom-fixture.mjs";
 
 function mount(children, href = "https://chatgpt.com/") {
@@ -49,6 +50,45 @@ test("login is an account control, not the presence of a composer", () => {
 
   mount([h("button", { disabled: true }, ["Log in"])]);
   assert.equal(chatgptAct({ op: "probe" }).loginCta, false);
+});
+
+test("the Chinese free-plan profile menu is a logged-in account control", () => {
+  mount([
+    h("textarea"),
+    h("h1", {}, ["Nick，我能帮你做些什么？"]),
+    h("button", {
+      attrs: {
+        "aria-label": "打开个人资料菜单",
+        "aria-haspopup": "menu",
+        "aria-expanded": "false",
+      },
+    }, ["Nick", "免费版"]),
+    h("button", {}, ["获取优惠"]),
+    h("button", {}, ["免费优惠"]),
+  ]);
+  const ready = chatgptAct({ op: "probe" });
+  assert.equal(ready.loginCta, false);
+  assert.equal(ready.accountControl, true);
+  assert.equal(classifyLogin(ready).code, "logged-in");
+
+  mount([
+    h("textarea"),
+    h("h1", {}, ["Nick，我能帮你做些什么？"]),
+    h("button", {}, ["获取优惠"]),
+  ]);
+  const greeting = chatgptAct({ op: "probe" });
+  assert.equal(greeting.accountControl, false);
+  assert.equal(greeting.loginCta, false);
+  assert.equal(classifyLogin(greeting).code, "login-unproven");
+
+  mount([
+    h("button", { attrs: { "aria-label": "打开个人资料菜单" } }, ["Nick", "免费版"]),
+    h("a", {}, ["登录"]),
+  ]);
+  const both = chatgptAct({ op: "probe" });
+  assert.equal(both.accountControl, true);
+  assert.equal(both.loginCta, true);
+  assert.notEqual(classifyLogin(both).code, "logged-in");
 });
 
 test("the composer must be the single visible field", () => {
